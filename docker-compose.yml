@@ -14,11 +14,18 @@ services:
       - ./sites:/var/www/sites:ro
       - ./certbot:/var/www/certbot
       - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./logs:/var/log/nginx
 
     networks:
       - proxy-net
 
     restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 networks:
   proxy-net:
